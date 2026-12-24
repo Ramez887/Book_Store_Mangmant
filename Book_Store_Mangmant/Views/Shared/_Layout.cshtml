@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - BookStore</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <aside class="sidebar collapse d-lg-block"
+               id="sidebar">
+
+            <div class="brand">
+                BookStore
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="menu-link">
+                Dashboard
+            </a>
+
+            <a asp-controller="Author"
+               asp-action="Index"
+               class="menu-link">
+                Authors
+            </a>
+
+            <a asp-controller="Book"
+               asp-action="Index"
+               class="menu-link">
+                Books
+            </a>
+
+            <a asp-controller="Book"
+               asp-action="DeletedBooks"
+               class="menu-link">
+                Deleted Books
+            </a>
+            <p class="menu-title">QUICK ACTIONS</p>
+
+            <a asp-controller="Author"
+               asp-action="Create"
+               class="menu-link">
+                + Add Author
+            </a>
+
+            <a asp-controller="Book"
+               asp-action="Create"
+               class="menu-link">
+                + Add Book
+            </a>
+
+        </aside>
+
+        <div class="main-content">
+
+            <header class="top-navbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="btn btn-outline-secondary d-lg-none"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <h5 class="mb-0">
+                        @ViewData["Title"]
+                    </h5>
+
+                </div>
+
+                <div class="user-profile">
+                    <span class="avatar">RK</span>
+                    <span>Ramez Khalid</span>
+                </div>
+
+            </header>
+
+            <main class="page-content">
+
+                @RenderBody()
+
+            </main>
+
+            <footer class="app-footer">
+
+                &copy; @DateTime.Now.Year BookStore
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

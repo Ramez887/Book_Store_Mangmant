@@ -1,0 +1,23 @@
+﻿@model Author
+
+<h1>Delete Author</h1>
+
+<h3>Are you sure?</h3>
+
+<p>Name: @Model.Name</p>
+
+<p>Country: @Model.Country</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

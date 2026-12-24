@@ -1,0 +1,50 @@
+﻿@model List<Book>
+
+<h2>Deleted Books</h2>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Price</td>
+                <td>@item.Quantity</td>
+                <td>@item.Author?.Name</td>
+
+                <td>
+                    <form asp-action="Restore" method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.Id" />
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Restore
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back
+</a>

@@ -1,0 +1,56 @@
+﻿@model List<Book>
+
+<h1>Deleted Books</h1>
+
+<p>Total Deleted Books: @Model.Count</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.Title</td>
+                <td>@book.Price</td>
+                <td>@book.Quantity</td>
+                <td>@book.Author?.Name</td>
+
+                <td>
+                    <form asp-action="Restore" method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@book.Id" />
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Restore
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back
+</a>

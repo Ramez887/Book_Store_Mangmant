@@ -1,0 +1,23 @@
+﻿@model Author
+
+<h1>Author Details</h1>
+
+<p>Id: @Model.Id</p>
+
+<p>Name: @Model.Name</p>
+
+<p>Country: @Model.Country</p>
+
+<h3>Author Books</h3>
+
+@foreach (var book in Model.Books)
+{
+    if (book.IsDeleted == false)
+    {
+        <p>@book.Title</p>
+    }
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back
+</a>
